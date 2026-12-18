@@ -12,17 +12,29 @@ export class UsersService {
   ) {}
 
   async createUser(email: string, password: string): Promise<User> {
+    const existingUser = await this.usersRepository.findOne({ where: { email } });
+    if (existingUser) {
+      throw new Error('Email already registered');
+    }
+
     const saltRounds = 10;
     const password_hash = await bcrypt.hash(password, saltRounds);
 
-    // MOCK: Bypassing database save
-    const newUser = {
-      id: Math.floor(Math.random() * 1000),
+    const newUser = this.usersRepository.create({
       email,
       password_hash,
-      created_at: new Date(),
-    } as User;
+    });
 
-    return Promise.resolve(newUser);
+    return await this.usersRepository.save(newUser);
+  }
+
+  async login(email: string, password: string) {
+    const user = await this.usersRepository.findOne({ where: { email } });
+    if (!user) throw new Error('User not found');
+
+    const isMatch = await bcrypt.compare(password, user.password_hash);
+    if (!isMatch) throw new Error('Invalid password');
+
+    return { id: user.id, email: user.email };
   }
 }
