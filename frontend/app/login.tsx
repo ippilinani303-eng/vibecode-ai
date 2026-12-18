@@ -10,16 +10,19 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const router = useRouter();
 
-  const handleLogin = async () => {
-      try {
-        await axios.post(`${API_URL}/users/register`, { email, password });
-        Alert.alert('Success', 'Registered!');
-      } catch (error) {
-        // THIS WILL SHOW THE ACTUAL ERROR FROM THE SERVER
-        Alert.alert('Error', error.response?.data?.message || error.message);
-      }
-    };
-
+// Ensure it uses axios.post, NOT axios.get
+  const handleRegister = async () => {
+    try {
+      // This MUST be axios.post
+      await axios.post(`${API_URL}/users/register`, {
+        email,
+        password
+      });
+      Alert.alert('Success', 'Registered!');
+    } catch (error) {
+      Alert.alert('Error', 'Registration Failed');
+    }
+  };
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Login</Text>
