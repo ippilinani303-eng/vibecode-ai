@@ -1,0 +1,17 @@
+# Ignore Node modules
+node_modules/
+dist/
+build/
+.next/
+.expo/
+
+# Ignore Environment Variables (CRITICAL)
+.env
+.env.local
+
+# Ignore Database
+vibecode.sqlite
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
