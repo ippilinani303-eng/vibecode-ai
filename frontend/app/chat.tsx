@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, ScrollView } from 'react-native';
 import axios from 'axios';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:3001';
+const API_URL = 'https://vibecode-backend-079s.onrender.com';
 
 export default function ChatScreen() {
   const [messages, setMessages] = useState([]);

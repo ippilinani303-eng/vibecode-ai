@@ -3,7 +3,7 @@ import { View, Text, TextInput, Button, StyleSheet, Alert, TouchableOpacity } fr
 import axios from 'axios';
 import { useRouter } from 'expo-router';
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://127.0.0.1:3001';
+const API_URL = 'https://vibecode-backend-079s.onrender.com';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
