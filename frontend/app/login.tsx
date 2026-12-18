@@ -11,14 +11,14 @@ export default function LoginScreen() {
   const router = useRouter();
 
   const handleLogin = async () => {
-    try {
-      await axios.post(`${API_URL}/users/login`, { email, password });
-      Alert.alert('Success', 'Logged in!');
-      router.replace('/roadmap');
-    } catch (error) {
-      Alert.alert('Login Failed', 'Invalid credentials');
-    }
-  };
+      try {
+        await axios.post(`${API_URL}/users/register`, { email, password });
+        Alert.alert('Success', 'Registered!');
+      } catch (error) {
+        // THIS WILL SHOW THE ACTUAL ERROR FROM THE SERVER
+        Alert.alert('Error', error.response?.data?.message || error.message);
+      }
+    };
 
   return (
     <View style={styles.container}>
