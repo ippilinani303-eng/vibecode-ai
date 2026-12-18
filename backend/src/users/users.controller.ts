@@ -10,7 +10,7 @@ export class UsersController {
     try {
       return await this.usersService.createUser(body.email, body.password);
     } catch (error) {
-      return { error: error.message };
+      return { error: (error as Error).message };
     }
   }
 
@@ -19,7 +19,7 @@ export class UsersController {
     try {
       return await this.usersService.login(body.email, body.password);
     } catch (error) {
-      return { error: error.message };
+      return { error: (error as Error).message };
     }
   }
 }
